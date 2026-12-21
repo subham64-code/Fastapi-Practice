@@ -26,7 +26,7 @@ def get_data_by_id(t_id:int):
   return {"error":"todo not found"}
 #update api
 @app.put("/todos/{t_id}")
-def update_by_id(t_id:int,u:Todo):
+def update_by_id(u:Todo,t_id:int):
   for index,t in enumerate(todos):
     if t.id==t_id:
       todos[index]=u
@@ -35,8 +35,8 @@ def update_by_id(t_id:int,u:Todo):
 
 #update api(dynamically)
 @app.put("/todos/{t_id}")
-def update_by_id(t_id:int=0,u:Todo,notify:notify):
-    if t_id<=len(todos):
+def update_by_id(t_id:int=0,u:Todo,notify:bool):
+    if t_id < len(todos):
       todos[t_id]=Todo
       return {"message":"update successfully",'data':todos,'updated data':todos[t_id],'notify':notify}
   return {'error':'todos not found/invalid id is givem'}
