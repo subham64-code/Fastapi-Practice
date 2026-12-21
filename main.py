@@ -8,9 +8,10 @@ class Todo(BaseModel):
   id:int
   name:str
   work:str
+  notify:bool
 #create api
 @app.post("/todos")
-def create_api(todo:Todo):
+def create_api(todo:Todo,notify:bool=False):
   todos.append(todo)
   return {'message':"todo added successfully"}
 #read api
@@ -31,6 +32,16 @@ def update_by_id(t_id:int,u:Todo):
       todos[index]=u
       return {"message":"update successfully",'data':todos,'updated data':todos[index]}
   return {'error':'todos not found/invalid id is givem'}
+
+#update api(dynamically)
+@app.put("/todos/{t_id}")
+def update_by_id(t_id:int=0,u:Todo,notify:notify):
+    if t_id<=len(todos):
+      todos[t_id]=Todo
+      return {"message":"update successfully",'data':todos,'updated data':todos[t_id],'notify':notify}
+  return {'error':'todos not found/invalid id is givem'}
+
+
 
 #delete api
 @app.delete("/todos/{t_id}")
