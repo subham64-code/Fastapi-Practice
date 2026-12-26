@@ -1,5 +1,5 @@
 #import HTTPException with FastAPI
-@app.post("/todos/{todos_id}")
+@app.put("/todos/{todos_id}")
 def update_by_id(title:str,db:Session=Depends(get_db),todos_id:int):
   t=db.query(todo).filter(todo.id==todo_id).first())
   if not t:
